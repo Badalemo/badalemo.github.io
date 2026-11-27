@@ -362,6 +362,13 @@ code, pre, kbd { font-family: var(--mono); font-size: 0.9em; }
 .job .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
 @media (max-width: 720px) { .job { grid-template-columns: 1fr; } }
 
+.exp-group {
+  font-size: var(--t-base); font-weight: 700; font-variation-settings: "wdth" 115;
+  color: var(--ink-2); padding-bottom: 0.75rem; margin: 0 0 2rem; border-bottom: 2px solid var(--ink);
+}
+.timeline + .exp-group { margin-top: 3.5rem; }
+.exp-note { margin-top: 2rem; padding: 1rem 1.25rem; border-left: 3px solid var(--brand); background: var(--surface); color: var(--ink-2); max-width: var(--measure); border-radius: 0 var(--radius-s) var(--radius-s) 0; }
+
 /* ---------- projects ---------- */
 .feature {
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
