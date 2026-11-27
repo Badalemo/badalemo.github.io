@@ -1,236 +1,172 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <title>PrivacyPal</title>
-    <link rel="stylesheet" type="text/css" href="style.css" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
-  </head>
-  <body>
-    <!-- Your content goes here -->
-    <header>
-      <div>
-        <h2 id="headerTitle">PrivacyPal</h2>
-      </div>
-      <div>
-        <button
-          onclick="window.location.href = 'index.html';"
-          class="headerButton"
-        >
-          Home
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Learn | PrivacyPal</title>
+  <meta name="description" content="Short guides on phishing, passwords, social engineering and data privacy, plus a phishing email teardown and a quiz." />
+  <link rel="canonical" href="https://badalemo.github.io/PrivacyPal/learn.html" />
+  <meta property="og:title" content="Learn | PrivacyPal" />
+  <meta property="og:description" content="Short guides on phishing, passwords, social engineering and data privacy, plus a phishing email teardown and a quiz." />
+  <meta property="og:image" content="https://badalemo.github.io/assets/img/og.png" />
+  <link rel="icon" href="/PrivacyPal/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap" />
+  <link rel="stylesheet" href="/assets/css/site.css" />
+  <link rel="stylesheet" href="/PrivacyPal/style.css" />
+  <script src="/assets/js/theme.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="pp-brand" href="/PrivacyPal/">
+        <svg viewBox="0 0 26 28" aria-hidden="true"><path d="M13 1.5 2.5 5.5v7.2c0 6.5 4.4 11.6 10.5 13.8 6.1-2.2 10.5-7.3 10.5-13.8V5.5z" fill="var(--pp)"/><path d="M8.5 14.2l3.2 3.2 6-6.4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        PrivacyPal
+      </a>
+      <nav class="site-nav" aria-label="PrivacyPal">
+        <a href="/PrivacyPal/">Home</a>
+        <a href="/PrivacyPal/tools.html">Tools</a>
+        <a href="/PrivacyPal/learn.html" aria-current="page">Learn</a>
+        <a href="/PrivacyPal/about.html">About</a>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme">
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
         </button>
-        <button class="headerButton" id="toolsButton">Tools</button>
-        <button
-          class="headerButton"
-          id="learnButton"
-          style="
-            text-decoration: underline;
-            color: #4035c0;
-            font-size: 16px;
-            font-weight: 600;
-          "
-        >
-          Learn
-        </button>
-        <button class="headerButton" onclick="window.location.href = 'about.html';">About</button>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <header class="page-head">
+      <div class="wrap">
+        <h1 class="page-title">Learn</h1>
+        <p class="page-lede">Four short guides, a phishing email to take apart, and a quiz to check what stuck.</p>
       </div>
     </header>
-    <main>
-      <h1 id="learnTitle">🧠 Awareness Resources</h1>
-      <div id="educationArticlesInfo">
-        <h2>Educational Articles & Infographics</h2>
-        <p>
-          Dive into key cybersecurity topics with easy-to-understand articles.
-        </p>
-        <form>
-            <label for ="articleSelector" style="font-weight: bolder">Select an Article:</label> 
-            <br />
-            <select id="articleSelector">
-                <option
-                    value="" disabled selected>--Select an article--</option>
-                </option>
-              <option value="phishing">Phishing Attacks</option>
-              <option value="passwords">Password Security</option>
-              <option value="social-engineering">Social Engineering</option>
-              <option value="data-privacy">Data Privacy</option>
-              </select>
-        </form>
-        <div id="articleContent">
-          <div id="articleText">
-            Please select an article to read.
-          </div>
-      </div>
-      </div>
-      <div id="interactiveQuizzes">
-        <h2>Interactive Quizzes</h2>
-        <p>
-          Test your knowledge on cybersecurity and digital privacy.</p> 
-          <div id="quizContainer">
-            <p id="quizText">Ready to challenge yourself?</p>
-            <button id="startQuizButton">Start Quiz</button>
-            <div id="formContainer">
-                <form id="quizForm">
-                  <fieldset id="question1">
-                    <h4>What is the primary purpose of Multi-Factor Authentication (MFA)?</h4>
-                    <input type="radio" name="mfa" value="easierToRemember" class="answer1"/>
-                    <label for="easierToRemember">To make passwords easier to easier to remember</label>
-                    <br />
-                    <input type="radio" name="mfa" value="extraLayer" class="answer1"/> 
-                    <label for="extraLayer">To add an extra layer of security beyond just a password</label>
-                    <br />
-                    <input type="radio" name="mfa" value="speedLogin" class="answer1"/> 
-                    <label for="speedLogin">To speed up the login process</label>
-                    <br />
-                    <input type="radio" name="mfa" value="autoBlock" class="answer1">
-                    <label for="autoBlock">To automatically block all suspicious emails.</label>
-                    <div id="answer1"></div>
-                  </fieldset>
-                  <fieldset id="question2">
-                    <h4>Which of the following is the STRONGEST password?</h4>
-                    <input type="radio" name="password" value="answer1" class="answer2"/>
-                    <label for="answer1">Password123</label>
-                    <br />
-                    <input type="radio" name="password" value="answer2" class="answer2">
-                    <label for="answer2">mycatmittens</label>
-                    <br />
-                    <input type="radio" name="password" value="answer3" class="answer2">
-                    <label for="answer3">Gr@ndPa!sH@t_1975</label>
-                    <br />
-                    <input type="radio" name="password" value="answer4" class="answer2">
-                    <label for="answer4">12345678</label>
-                    <div id="answer2"></div>
-                    </fieldset>
-                    <fieldset id="question3">
-                      <h4>You receive and email that looks like it's from your bank, asking you to click a link to 'verify your account immediately.' What is the safest action to take?</h4>
-                      <input type="radio" name="email" value="answer1" class="answer3"/>
-                      <label for="answer1">Click the link to verify your account quickly</label>
-                      <br />
-                      <input type="radio" name="email" value="answer2" class="answer3">
-                      <label for="answer2">Reply to the email asking for more information.</label>
-                      <br />
-                      <input type="radio" name="email" value="answer3" class="answer3">
-                      <label for="answer3">Forward the email to a griend to see if it's legitimate</label>
-                      <br />
-                      <input type="radio" name="email" value="answer4" class="answer3">
-                      <label for="answer4">Delete the email and navigate directly to your bank's official website.</label>
-                      <div id="answer3"></div>
-                      </fieldset>
-                      <fieldset id="question4">
-                        <h4>What is 'malware'?</h4>
-                        <input type="radio" name="malware" value="answer1" class="answer4"/>
-                        <label for="answer1">Software that helps improve computer performance.</label>
-                        <br />
-                        <input type="radio" name="malware" value="answer2" class="answer4">
-                        <label for="answer2">Any software designed to cause damage or gain unauthorized access to a computer system.</label>
-                        <br />
-                        <input type="radio" name="malware" value="answer3" class="answer4">
-                        <label for="answer3">A type of anti-virus program.</label>
-                        <br />
-                        <input type="radio" name="malware" value="answer4" class="answer4">
-                        <label for="answer4">A tool for creating secure backup of your data.</label>
-                        <div id="answer4"></div>
-                      </fieldset>
-                      <fieldset id="question5">
-                        <h4>When is it generally NOT safe to use public Wi-Fi without a VPN?</h4>
-                        <input type="radio" name="wifi" value="answer1" class="answer5">
-                        <label for=""answer1>Checking the weather forecast.</label>
-                        <br />
-                        <input type="radio" name="wifi" value="answer2" class="answer5">
-                        <label for=""answer2>Browsing news article.</label>
-                        <br />
-                        <input type="radio" name="wifi" value="answer3" class="answer5">
-                        <label for="answer3">Logging into your online banking account.</label>
-                        <br />
-                        <input type="radio" name="wifi" value="answer4" class="answer5">
-                        <label for="answer4">Watching a public YouTube video.</label>
-                        <div id="answer5"></div>
-                      </fieldset>
-                      <fieldset id="question6">
-                        <h4>What is the best practice for backing up important data?</h4>
-                        <input type="radio" name="backup" value="answer1" class="answer6">
-                        <label for="answer1">Only store data on your computer's hard drive.</label>
-                        <br />
-                        <input type="radio" name="backup" value="answer2" class="answer6">
-                        <label for="answer2">Save all data to a single USB drive.</label>
-                        <br />
-                        <input type="radio" name="backup" value="answer3" class="answer6">
-                        <label for="answer3">Use the 3-2-1 rule: 3 copies of your data, on 2 different media, with 1 copy off-site.</label>
-                        <br />
-                        <input type="radio" name="backup" value="answer4" class="answer6">
-                        <label for="answer4">Rely solely on cloud storage providers</label>
-                        <div id="answer6"></div>
-                      </fieldset>
-                      <fieldset id="question7">
-                        <h4>What does 'phishing' specifically refer to in cybersecurity?</h4>
-                        <input type="radio" name="phishing" value="answer1" class="answer7">
-                        <label for="answer1">A type of encrypted communication.</label>
-                        <br />
-                        <input type="radio" name="phishing" value="answer2" class="answer7">
-                        <label for="answer2">Using fake websites or emails to trick people into revealing sensitive information.</label>
-                        <br />
-                        <input type="radio" name="phishing" value="answer3" class="answer7">
-                        <label for="answer3">A method for safely sharing files online.</label>
-                        <br />
-                        <input type="radio" name="phishing" value="answer4" class="answer7">
-                        <label for="answer4">The process of creating strong passwords.</label>
-                        <div id="answer7"></div>
-                        </fieldset>
-                        <div id="score"></div>
-                </form>
-            </div>
-            </div>
-      </div>
-      <div id="phishingEmailSim">
-        <h2>Phishing Email Simulator</h2>
-        <p id="phishingIntro">
-            Learn to spot red flags in suspicious emails. Click on elements to reveal explanations.
-        </p>
-        <div id="inbox">
-            <h3>Inbox</h3>
-            <hr />
-            From: <span id="customerSupport" style="color: red;">"Your Bank Customer Support" support@your-bank.co.ru</span>
-            <br />
-            <br />
-            To: <span style="color:black">you@example.com</span>
-            <br />
-            <br />
-            subject: <span id="phishingSubject">URGENT: our Account Has Been Suspended!</span>
-            <br /> 
-            <br />
-            <p id="phishingEmailBody">
-                Dear Valued Customer,
-                <br />
-                <br />
-                We have detected unusual activity on your account, for your security, we have temporarily <em>Suspended your account access</em>
-                <br />
-                <br />
-                To reactivate your account and avoid further disruption, please verify your details by clicking the linke below
-            </p>
-            <div id="verifyButtonContainer">
-            <button id="verifyButton">Verify Your Account Here Immediately</button>
-            </div>
-            <p>
-                If you do not verify your account within 24 hours, it will be permanently closed. Thank you for your cooperation.
-                <br />
-                <br />
-                Sincerely,
-                <br />
-                The "Security" Team <span style="color: red;" id="yourBank">of Your Bank</span>
-            </p>
+
+    <div class="wrap">
+      <!-- articles -->
+      <section class="tool" id="guides" aria-labelledby="guides-title">
+        <div class="tool-head"><h2 id="guides-title">Guides</h2></div>
+        <div class="article-tabs" role="tablist" aria-label="Guides">
+          <button role="tab" id="tab-phish" aria-controls="art-phish" aria-selected="true">Phishing</button>
+          <button role="tab" id="tab-pass" aria-controls="art-pass" aria-selected="false" tabindex="-1">Passwords</button>
+          <button role="tab" id="tab-social" aria-controls="art-social" aria-selected="false" tabindex="-1">Social engineering</button>
+          <button role="tab" id="tab-privacy" aria-controls="art-privacy" aria-selected="false" tabindex="-1">Data privacy</button>
         </div>
-        <div id="phishingFeedback"></div>
-      </div>
-    </main>
-    <footer id="footer">
-      <div class="footerContent">
-        <p>© 2025 PrivacyPal. All rights reserved.</p>
-      </div>
-    </footer>
-    <script src="script.js" defer></script>
-    <script src="learn.js"></script>
-  </body>
+
+        <article class="article-panel" role="tabpanel" id="art-phish" aria-labelledby="tab-phish" tabindex="0">
+          <h3>Phishing: the message that wants you to hurry</h3>
+          <p>Phishing is a message that pretends to come from someone you trust, so you&rsquo;ll click a link, open an attachment or type in your password. It&rsquo;s still the most common way accounts get taken over.</p>
+          <p><strong>Warning signs:</strong></p>
+          <ul>
+            <li>Urgency or threats: &ldquo;your account will be closed in 24 hours.&rdquo;</li>
+            <li>A sender address that doesn&rsquo;t match the organization&rsquo;s real domain.</li>
+            <li>A generic greeting like &ldquo;Dear valued customer.&rdquo;</li>
+            <li>Links whose real address (hover to see it) points somewhere unexpected.</li>
+            <li>Requests for passwords, codes or payment that a real company wouldn&rsquo;t make by email.</li>
+          </ul>
+          <p><strong>What to do:</strong> don&rsquo;t use the link. Go to the site by typing its address or using your own bookmark, and report the message to your email provider or IT team.</p>
+          <p class="source">Further reading: <a href="https://www.getcybersafe.gc.ca/en/resources/how-identify-and-protect-yourself-against-phishing" rel="noopener" target="_blank">Get Cyber Safe (Government of Canada)</a> and <a href="https://www.ncsc.gov.uk/guidance/phishing" rel="noopener" target="_blank">UK NCSC phishing guidance</a>.</p>
+        </article>
+
+        <article class="article-panel" role="tabpanel" id="art-pass" aria-labelledby="tab-pass" tabindex="0" hidden>
+          <h3>Passwords: length beats cleverness</h3>
+          <p>Attackers don&rsquo;t guess letter by letter. They start with passwords leaked from other breaches, then common words, names and patterns like <code>Summer2026!</code>. Swapping letters for symbols barely slows them down.</p>
+          <ul>
+            <li><strong>Go long.</strong> Aim for at least 15 characters, or a passphrase of four or more random words.</li>
+            <li><strong>Never reuse.</strong> One breached site shouldn&rsquo;t unlock every other account.</li>
+            <li><strong>Use a password manager</strong> so every password can be long, random and unique.</li>
+            <li><strong>Turn on multi-factor authentication (MFA)</strong>, preferably an authenticator app or security key rather than SMS.</li>
+          </ul>
+          <p class="source">Further reading: <a href="https://www.cisa.gov/secure-our-world/use-strong-passwords" rel="noopener" target="_blank">CISA: use strong passwords</a> and <a href="https://www.cyber.gc.ca/en/guidance/best-practices-passphrases-and-passwords-itsap30032" rel="noopener" target="_blank">Canadian Centre for Cyber Security: passphrases</a>.</p>
+        </article>
+
+        <article class="article-panel" role="tabpanel" id="art-social" aria-labelledby="tab-social" tabindex="0" hidden>
+          <h3>Social engineering: hacking the person, not the computer</h3>
+          <p>Social engineering manipulates people into giving up access. It works by borrowing authority, creating urgency or offering help, over the phone, by text, in person or online.</p>
+          <ul>
+            <li><strong>Pretexting:</strong> &ldquo;Hi, it&rsquo;s IT. I need your MFA code to fix your account.&rdquo;</li>
+            <li><strong>Baiting:</strong> a USB stick labelled &ldquo;Salaries 2026&rdquo; left in the parking lot.</li>
+            <li><strong>Tailgating:</strong> following an employee through a secure door.</li>
+            <li><strong>Vishing and smishing:</strong> phishing by voice call or text message.</li>
+          </ul>
+          <p><strong>The defence is verification.</strong> Hang up and call back on a number you already know. Real IT staff will never ask for your password or MFA code.</p>
+          <p class="source">Further reading: <a href="https://www.cisa.gov/news-events/news/avoiding-social-engineering-and-phishing-attacks" rel="noopener" target="_blank">CISA: avoiding social engineering and phishing attacks</a>.</p>
+        </article>
+
+        <article class="article-panel" role="tabpanel" id="art-privacy" aria-labelledby="tab-privacy" tabindex="0" hidden>
+          <h3>Data privacy: share less, lock down the rest</h3>
+          <p>Everything you post or hand over can be combined: your birthday, pet&rsquo;s name and hometown are also common security answers. Less data out there means less to steal or misuse.</p>
+          <ul>
+            <li>Review app permissions. A flashlight app doesn&rsquo;t need your contacts or location.</li>
+            <li>Set social profiles to private and remove old posts that reveal personal details.</li>
+            <li>Keep your devices and apps updated. Most updates fix security holes.</li>
+            <li>Back up important files using the 3-2-1 rule: three copies, on two kinds of storage, with one off-site.</li>
+            <li>Avoid signing in to sensitive accounts on public Wi-Fi without a trusted VPN.</li>
+          </ul>
+          <p class="source">Further reading: <a href="https://www.priv.gc.ca/en/privacy-topics/" rel="noopener" target="_blank">Office of the Privacy Commissioner of Canada</a>.</p>
+        </article>
+      </section>
+
+      <!-- phishing teardown -->
+      <section class="tool" id="phishing" aria-labelledby="phish-title">
+        <div class="tool-head">
+          <h2 id="phish-title">Take apart a phishing email</h2>
+          <p>This email has four red flags hidden in it. Select anything that looks suspicious. Found <strong id="flag-count">0</strong> of 4.</p>
+        </div>
+        <div class="teardown">
+          <div class="mail" aria-label="Example phishing email">
+            <div class="mail-head">
+              <div><span class="k">From</span> <button class="flag" type="button" data-flag="sender">Your Bank Security &lt;support@yourbank-secure.co.ru&gt;</button></div>
+              <div><span class="k">To</span> you@example.com</div>
+              <div><span class="k">Subject</span> <button class="flag" type="button" data-flag="subject">URGENT: Your account has been suspended</button></div>
+            </div>
+            <div class="mail-body">
+              <p><button class="flag" type="button" data-flag="greeting">Dear Valued Customer,</button></p>
+              <p>We detected unusual activity on your account. For your security, access has been temporarily suspended. To restore access and avoid permanent closure, verify your details within 24 hours.</p>
+              <button class="flag fake-btn" type="button" data-flag="link">Verify your account now</button>
+              <p>Thank you for your cooperation.<br />The Security Team</p>
+            </div>
+          </div>
+          <div class="flag-log">
+            <h3>What you found</h3>
+            <ol id="flag-log" aria-live="polite"></ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- quiz -->
+      <section class="tool" id="quiz" aria-labelledby="quiz-title">
+        <div class="tool-head">
+          <h2 id="quiz-title">Quiz</h2>
+          <p>Seven questions. You&rsquo;ll see the answer as soon as you pick.</p>
+        </div>
+        <form class="quiz" id="quiz-form" novalidate></form>
+        <div class="score mt" id="quiz-score" hidden>
+          <span id="quiz-score-text" aria-live="polite"></span>
+          <button class="btn btn-ghost" type="button" id="quiz-reset">Try again</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>PrivacyPal is a project by <a href="/">Oluwaseun (Bolu) Adalemo</a>. &copy; <span data-year>2026</span></p>
+      <nav aria-label="Footer">
+        <a href="/">Portfolio</a>
+        <a href="/resume/">Resume</a>
+        <a href="https://github.com/Badalemo/badalemo.github.io/tree/main/PrivacyPal" rel="noopener" target="_blank">Source code</a>
+      </nav>
+    </div>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/assets/js/site.js" defer></script>
+  <script src="/PrivacyPal/script.js" defer></script>
+  <script src="/PrivacyPal/learn.js" defer></script>
+</body>
 </html>

@@ -1,14 +1,33 @@
-# Oluwaseun (Bolu) Adalemo — IT Systems & Security Portfolio (`badalemo.github.io`)
+# badalemo.github.io
 
-This repository hosts my technical portfolio for the **IT Systems Management and Security** diploma program at **Nova Scotia Community College (NSCC)**, including my **PPIT 2 Task C: Portfolio Work Sample**.
+Portfolio of **Oluwaseun (Bolu) Adalemo**, an IT specialist in Halifax, NS (systems and network administration, cloud and security support).
 
-## Repository Structure
+Live site: <https://badalemo.github.io>
 
-* `/index.html` & `/style.css` — **Main Portfolio & PPIT Task C Work Sample**: Detailed case study on Enterprise Multi-VLAN Network Design, OSPF Dynamic Routing, VLSM Subnetting, and Extended Access Control List (ACL) Perimeter Security.
-* `/PrivacyPal/` — **PrivacyPal Web Application**: An interactive cybersecurity education tool covering phishing detection, password strength evaluation, data privacy, and social engineering defense.
-* `/interactive resume/` — **Interactive Resume**: Full-stack development, systems administration, and technical experience showcase.
+## What's here
 
-## How to Export for Brightspace (PPIT Task C Requirement)
-Because the assignment requires an uncompressed, PC-compatible document placed in the Brightspace assignment folder:
-1. Open `index.html` in any browser (or visit `https://badalemo.github.io`).
-2. Press `Ctrl + P` (Windows/Linux) or `Cmd + P` (Mac) and select **Save as PDF** (the print stylesheet automatically formats the page into a clean, printer-friendly report), **or** copy the structured sections directly into Microsoft Word (`.docx`) along with your Packet Tracer topology screenshot.
+| Path | What it is |
+| --- | --- |
+| `/` | Portfolio home: experience, projects, skills, education, contact. The hero rack diagram maps each rack unit to real work. |
+| `/resume/` | Web version of my one-page resume, print-ready, plus the PDF download. |
+| `/projects/enterprise-network/` | Case study: segmenting a flat network with VLANs, VLSM, OSPF and extended ACLs in Cisco IOS, with an in-browser ACL packet tester. |
+| `/PrivacyPal/` | Security-awareness web app: Web Crypto password generator, strength checker, cipher and SHA-256 tools, guides, a phishing teardown and a quiz. |
+| `/interactive resume/` | Redirect to `/resume/` so old links keep working. |
+
+## How it's built
+
+- Plain HTML, CSS and JavaScript. No framework, no build step, no third-party scripts.
+- One shared design system in `assets/css/site.css`, with light and dark themes and a print stylesheet.
+- **Security headers via meta tags.** GitHub Pages can't set response headers, so every page ships a Content Security Policy (`script-src 'self'`, no inline scripts or styles, `connect-src 'none'`, `object-src 'none'`) and a strict referrer policy. PrivacyPal's CSP means nothing typed into it can leave the browser.
+- Accessible: semantic landmarks, skip link, visible focus, keyboard support for the rack and the tabs, `prefers-reduced-motion` respected.
+- No analytics, cookies or trackers.
+
+## Run locally
+
+Paths are root-relative, so serve the folder rather than opening files directly:
+
+```sh
+python -m http.server 8765
+```
+
+Then open <http://127.0.0.1:8765>.

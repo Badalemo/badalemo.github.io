@@ -1,142 +1,146 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <title>PrivacyPal</title>
-    <link rel="stylesheet" type="text/css" href="style.css" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
-  </head>
-  <body>
-    <!-- Your content goes here -->
-     <div id="toast-container">
-      <div id="toast-message"></div>
-     </div>
-    <header>
-      <div>
-        <h2 id="headerTitle">PrivacyPal</h2>
-      </div>
-      <div>
-        <button
-          onclick="window.location.href = 'index.html';"
-          class="headerButton"
-        >
-          Home
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Tools | PrivacyPal</title>
+  <meta name="description" content="A cryptographically secure password generator, a password strength checker, and classic cipher and SHA-256 tools that run entirely in your browser." />
+  <link rel="canonical" href="https://badalemo.github.io/PrivacyPal/tools.html" />
+  <meta property="og:title" content="Tools | PrivacyPal" />
+  <meta property="og:description" content="A cryptographically secure password generator, a password strength checker, and classic cipher and SHA-256 tools that run entirely in your browser." />
+  <meta property="og:image" content="https://badalemo.github.io/assets/img/og.png" />
+  <link rel="icon" href="/PrivacyPal/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap" />
+  <link rel="stylesheet" href="/assets/css/site.css" />
+  <link rel="stylesheet" href="/PrivacyPal/style.css" />
+  <script src="/assets/js/theme.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="pp-brand" href="/PrivacyPal/">
+        <svg viewBox="0 0 26 28" aria-hidden="true"><path d="M13 1.5 2.5 5.5v7.2c0 6.5 4.4 11.6 10.5 13.8 6.1-2.2 10.5-7.3 10.5-13.8V5.5z" fill="var(--pp)"/><path d="M8.5 14.2l3.2 3.2 6-6.4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        PrivacyPal
+      </a>
+      <nav class="site-nav" aria-label="PrivacyPal">
+        <a href="/PrivacyPal/">Home</a>
+        <a href="/PrivacyPal/tools.html" aria-current="page">Tools</a>
+        <a href="/PrivacyPal/learn.html">Learn</a>
+        <a href="/PrivacyPal/about.html">About</a>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme">
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
         </button>
-        <button
-          class="headerButton"
-          style="
-            text-decoration: underline;
-            color: #4035c0;
-            font-size: 16px;
-            font-weight: 600;
-          "
-          id="toolsButton"
-        >
-          Tools
-        </button>
-        <button class="headerButton" id="learnButton" onclick="window.location.href = 'learn.html';">Learn</button>
-        <button class="headerButton" onclick="window.location.href = 'about.html';">About</button>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <header class="page-head">
+      <div class="wrap">
+        <h1 class="page-title">Tools</h1>
+        <p class="page-lede">Everything here runs locally in your browser. Nothing is stored or sent anywhere.</p>
       </div>
     </header>
-    <main>
-      <h1 id="toolsTitle">🔐PrivacyPal Tools</h1>
-      <div id="textEncryptionDecryption">
-        <h2>Text Encryption/Decryption</h2>
-        <p>Encrypt or decrypt your messages using classic ciphers.</p>
-        <form id="encryptionDecryptionForm">
-          <label for="textInput" style="font-weight: bolder">Input Text:</label>
-          <br />
-          <textarea
-            id="textInput"
-            placeholder="Enter text to encrypt or decrypt..."
-          ></textarea>
-          <br />
-          <label id="chooseCipher" for="cipherType" style="font-weight: bolder"
-            >Choose Cipher:</label
-          >
-          <br />
-          <br />
-          <input id="caesarCheck" type="radio" name="cipherType" value="Caesar Cipher" checked />
-          <label for="caesarCipher">Caesar Cipher</label>
-          <input id="rot13Check" type="radio" name="cipherType" value="ROT13" />
-          <label for="ROT13">ROT13</label>
-          <label for="shift">Shift</label>
-          <input type="text" id="shift" value="3" />
-          <br />
-          <button type="button" id="encryptButton">Encrypt</button>
-          <button type="button" id="decryptButton">Decrypt</button>
-          <br />
-          <br />
-          <label for="textInput" style="font-weight: bolder"
-            >Output Text:</label
-          >
-          <br />
-          <p id="outputText">Encrypted or decrypted text will appear here</p>
-          <button id="copyButton">Copy Output</button>
-        </form>
-      </div>
-      <div id="passwordStrengthChecker">
-        <h2>Password Strength Checker</h2>
-        <p>Get immediate feedback on the strength of your password.</p>
-        <form>
-          <label for="passwordInput" style="font-weight: bolder"
-            >Enter Password:</label
-          >
-          <br />
-          <textarea
-            type="password"
-            id="passwordInput"
-            placeholder="Type your password here..."
-          ></textarea>
-          <br />
-          <div id="strengthBarContainer">
-            <div id="strengthBar">
-            </div>
-          </div>
-          <br />
-          <button type="button" id="checkStrengthButton">Check Strength</button>
-          <label for="strengthOutput" style="font-weight: bolder"
-            >Strength:</label
-          >
-          <p id="strengthOutput">Not Entered</p>
-        </form>
-      </div>
-      <div id="passwordGenerator">
-        <h2>Password Generator</h2>
-        <p>Generate strong, random passwords based on your criteria.</p>
-        <form>
-          <label for="passwordLength" style="font-weight: bolder"
-            >Password Length:</label
-          >
-          <p id="passwordLengthValue"></p>
-          <br />
-          <br />
-          <input type="range" id="passwordLength" value="12" max="36" min="10"/>
-          <br />
-          <button type="button" id="generatePasswordButton">
-            Generate Password
-          </button>
-          <br />
-          <br />
-          <label for="generatedPassword" style="font-weight: bolder"
-            >Generated Password:</label
-          >
-          <br />
-          <textarea
-            id="generatedPassword"
-            placeholder="Your generated password will appear here."></textarea>
+
+    <div class="wrap">
+      <!-- generator -->
+      <section class="tool" id="generator" aria-labelledby="gen-title">
+        <div class="tool-head">
+          <h2 id="gen-title">Password generator</h2>
+          <p>Uses <code>crypto.getRandomValues</code> with rejection sampling, so every character is equally likely.</p>
         </div>
-    </main>
-    <footer id="footer">
-      <div class="footerContent">
-        <p>© 2025 PrivacyPal. All rights reserved.</p>
-      </div>
-    </footer>
-    <script src="script.js" defer></script>
-    <script src="tools.js"></script>
-  </body>
+        <div class="output big"><span id="gen-out" data-empty="Your password will appear here"></span><button class="copy-btn" type="button" data-copy="gen-out">Copy</button></div>
+        <div class="row mt">
+          <div class="range-row">
+            <label for="gen-len"><strong>Length</strong></label>
+            <input type="range" id="gen-len" min="8" max="64" value="20" />
+            <output id="gen-len-out" for="gen-len">20</output>
+          </div>
+        </div>
+        <fieldset class="row mt plain">
+          <legend class="visually-hidden">Character sets</legend>
+          <label class="check"><input type="checkbox" id="gen-upper" checked /> A&ndash;Z</label>
+          <label class="check"><input type="checkbox" id="gen-lower" checked /> a&ndash;z</label>
+          <label class="check"><input type="checkbox" id="gen-digits" checked /> 0&ndash;9</label>
+          <label class="check"><input type="checkbox" id="gen-symbols" checked /> Symbols</label>
+          <label class="check"><input type="checkbox" id="gen-ambig" /> Avoid look-alikes (O 0 l 1 I)</label>
+        </fieldset>
+        <div class="row mt">
+          <button class="btn btn-pp" type="button" id="gen-go">Generate password</button>
+          <span class="note" id="gen-entropy" aria-live="polite"></span>
+        </div>
+      </section>
+
+      <!-- checker -->
+      <section class="tool" id="checker" aria-labelledby="chk-title">
+        <div class="tool-head">
+          <h2 id="chk-title">Password strength checker</h2>
+          <p>Estimates how hard a password is to guess and points out the patterns attackers try first.</p>
+        </div>
+        <div class="field">
+          <label for="chk-pw">Password to check</label>
+          <div class="pw-wrap">
+            <input type="password" id="chk-pw" autocomplete="off" spellcheck="false" autocapitalize="off" aria-describedby="chk-summary" />
+            <button class="pw-toggle" type="button" id="chk-toggle" aria-controls="chk-pw" aria-pressed="false">Show</button>
+          </div>
+        </div>
+        <div class="meter" id="chk-meter" data-level="" aria-hidden="true"><span></span></div>
+        <p class="strength-line" id="chk-summary" aria-live="polite">Start typing to see a score.<small></small></p>
+        <ul class="findings" id="chk-findings"></ul>
+        <p class="note">Crack times assume an offline attack at 10 billion guesses per second against a fast hash. Real attackers try leaked passwords and patterns first, which is why those are penalized.</p>
+      </section>
+
+      <!-- cipher -->
+      <section class="tool" id="cipher" aria-labelledby="ciph-title">
+        <div class="tool-head">
+          <h2 id="ciph-title">Classic ciphers and hashing</h2>
+          <p>See how Caesar and ROT13 shift letters, and how a SHA-256 hash fingerprints text. These ciphers are for learning: anyone can reverse them in seconds.</p>
+        </div>
+        <div class="tool-grid">
+          <div class="field">
+            <label for="ciph-in">Input text</label>
+            <textarea id="ciph-in" spellcheck="false">Meet me at the library at noon.</textarea>
+          </div>
+          <div class="field">
+            <span class="field-label" id="ciph-out-label"><strong>Output</strong></span>
+            <div class="output"><span id="ciph-out" aria-labelledby="ciph-out-label" aria-live="polite" data-empty="Output appears here"></span><button class="copy-btn" type="button" data-copy="ciph-out">Copy</button></div>
+          </div>
+        </div>
+        <div class="row mt">
+          <div class="segmented" role="radiogroup" aria-label="Method">
+            <label><input type="radio" name="ciph-mode" value="caesar" checked /><span>Caesar</span></label>
+            <label><input type="radio" name="ciph-mode" value="rot13" /><span>ROT13</span></label>
+            <label><input type="radio" name="ciph-mode" value="sha256" /><span>SHA-256</span></label>
+          </div>
+          <label class="shift-field" id="shift-wrap">Shift <input type="number" id="ciph-shift" value="3" min="1" max="25" /></label>
+        </div>
+        <div class="row mt">
+          <button class="btn btn-pp" type="button" id="ciph-enc">Encrypt</button>
+          <button class="btn btn-ghost" type="button" id="ciph-dec">Decrypt</button>
+        </div>
+        <p class="note" id="ciph-note">Caesar shifts each letter by a fixed amount. With only 25 possible keys, it can be broken by trying them all.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>PrivacyPal is a project by <a href="/">Oluwaseun (Bolu) Adalemo</a>. &copy; <span data-year>2026</span></p>
+      <nav aria-label="Footer">
+        <a href="/">Portfolio</a>
+        <a href="/resume/">Resume</a>
+        <a href="https://github.com/Badalemo/badalemo.github.io/tree/main/PrivacyPal" rel="noopener" target="_blank">Source code</a>
+      </nav>
+    </div>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/assets/js/site.js" defer></script>
+  <script src="/PrivacyPal/script.js" defer></script>
+  <script src="/PrivacyPal/tools.js" defer></script>
+</body>
 </html>

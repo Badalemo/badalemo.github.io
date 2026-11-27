@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'" />
+  <title>Page not found | Bolu Adalemo</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap" />
+  <link rel="stylesheet" href="/assets/css/site.css" />
+  <script src="/assets/js/theme.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Bolu Adalemo, home">
+        <img class="brand-mark" src="/assets/img/favicon.svg" alt="" width="30" height="26" />
+        <span class="brand-text">Bolu Adalemo</span>
+      </a>
+    </div>
+  </header>
+  <main id="main" class="page-head">
+    <div class="wrap">
+      <h1 class="page-title">404: nothing is listening on this path</h1>
+      <p class="page-lede">The page may have moved when I rebuilt the site. Everything is reachable from the home page.</p>
+      <div class="code-block no-print">
+<pre><code><span class="c">$</span> curl -I <span id="path404">this page</span>
+HTTP/2 <span class="d">404</span></code></pre>
+      </div>
+      <p class="hero-actions">
+        <a class="btn btn-primary" href="/">Go to the home page</a>
+        <a class="btn btn-ghost" href="/resume/">View my resume</a>
+      </p>
+    </div>
+  </main>
+  <script src="/assets/js/site.js" defer></script>
+  <script src="/assets/js/404.js" defer></script>
+</body>
+</html>

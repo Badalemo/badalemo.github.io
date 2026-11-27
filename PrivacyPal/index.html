@@ -1,64 +1,111 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <title>PrivacyPal</title>
-    <link rel="stylesheet" type="text/css" href="style.css" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
-  </head>
-  <body>
-    <!-- Your content goes here -->
-    <header>
-      <div>
-        <h2 id="headerTitle">PrivacyPal</h2>
-      </div>
-      <div>
-        <button
-          class="headerButton"
-          id="homeButton"
-          style="
-            text-decoration: underline;
-            color: #4035c0;
-            font-size: 16px;
-            font-weight: 600;
-          "
-        >
-          Home
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>PrivacyPal: free password generator, strength checker and phishing lessons</title>
+  <meta name="description" content="Generate strong passwords, check password strength and learn to spot phishing. Everything runs in your browser." />
+  <link rel="canonical" href="https://badalemo.github.io/PrivacyPal/" />
+  <meta property="og:title" content="PrivacyPal: free password generator, strength checker and phishing lessons" />
+  <meta property="og:description" content="Generate strong passwords, check password strength and learn to spot phishing. Everything runs in your browser." />
+  <meta property="og:image" content="https://badalemo.github.io/assets/img/og.png" />
+  <link rel="icon" href="/PrivacyPal/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap" />
+  <link rel="stylesheet" href="/assets/css/site.css" />
+  <link rel="stylesheet" href="/PrivacyPal/style.css" />
+  <script src="/assets/js/theme.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="pp-brand" href="/PrivacyPal/">
+        <svg viewBox="0 0 26 28" aria-hidden="true"><path d="M13 1.5 2.5 5.5v7.2c0 6.5 4.4 11.6 10.5 13.8 6.1-2.2 10.5-7.3 10.5-13.8V5.5z" fill="var(--pp)"/><path d="M8.5 14.2l3.2 3.2 6-6.4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        PrivacyPal
+      </a>
+      <nav class="site-nav" aria-label="PrivacyPal">
+        <a href="/PrivacyPal/" aria-current="page">Home</a>
+        <a href="/PrivacyPal/tools.html">Tools</a>
+        <a href="/PrivacyPal/learn.html">Learn</a>
+        <a href="/PrivacyPal/about.html">About</a>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme">
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
         </button>
-        <button class="headerButton" id="toolsButton">Tools</button>
-        <button class="headerButton" id="learnButton">Learn</button>
-        <button
-          class="headerButton"
-          onclick="window.location.href = 'about.html';"
-        >
-          About
-        </button>
-      </div>
-    </header>
-    <main>
-      <div id="welcomeContainer">
-        <div id="welcomeTextContainer">
-          <h1 id="welcomeTitle">Welcome to PrivacyPal!</h1>
-          <p id="welcomeText">
-            Your personal digital security companion. Empowering you with
-            easy-to-use tools and clear educational content
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="pp-hero">
+      <div class="wrap pp-hero-grid">
+        <div>
+          <h1>Make your accounts harder to break into</h1>
+          <p class="lede">
+            PrivacyPal gives you a strong password in one click, shows you why a password is weak,
+            and teaches you to spot phishing before you click.
           </p>
+          <p class="hero-actions">
+            <a class="btn btn-pp" href="/PrivacyPal/tools.html">Open the tools</a>
+            <a class="btn btn-ghost" href="/PrivacyPal/learn.html">Learn the basics</a>
+          </p>
+          <div class="promise">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+            <p><strong>Nothing you type leaves this page.</strong> Every tool runs in your browser, and the page&rsquo;s Content Security Policy blocks it from making network requests at all.</p>
+          </div>
         </div>
-        <div id="welcomeButtonContainer">
-          <button id="exploreButton">Explore Tools</button>
-          <button id="learnMoreButton">Learn More</button>
+
+        <div class="demo">
+          <h2>Try it: generate a password</h2>
+          <div class="output big"><span id="demo-pw" data-empty="Generating&hellip;"></span><button class="copy-btn" type="button" data-copy="demo-pw">Copy</button></div>
+          <div class="row mt">
+            <button class="btn btn-pp" type="button" id="demo-new">New password</button>
+          </div>
+          <p class="note">20 characters from 88 symbols, using the Web Crypto API. That&rsquo;s about 129 bits of entropy.</p>
         </div>
       </div>
-    </main>
-    <footer>
-      <div class="footerContent">
-        <p>© 2025 PrivacyPal. All rights reserved.</p>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head"><h2>What&rsquo;s inside</h2></div>
+        <div class="pp-cards">
+          <article class="pp-card">
+            <h3>Password generator</h3>
+            <p>Random passwords from a cryptographically secure source, with the length and character sets you choose.</p>
+            <a href="/PrivacyPal/tools.html#generator">Generate a password</a>
+          </article>
+          <article class="pp-card">
+            <h3>Strength checker</h3>
+            <p>Estimates entropy and flags common passwords, repeats and keyboard patterns as you type.</p>
+            <a href="/PrivacyPal/tools.html#checker">Check a password</a>
+          </article>
+          <article class="pp-card">
+            <h3>Phishing teardown</h3>
+            <p>A realistic scam email with its red flags hidden. Find all four, then test yourself with the quiz.</p>
+            <a href="/PrivacyPal/learn.html#phishing">Take apart the email</a>
+          </article>
+        </div>
       </div>
-    </footer>
-    <script src="script.js"></script>
-  </body>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>PrivacyPal is a project by <a href="/">Oluwaseun (Bolu) Adalemo</a>. &copy; <span data-year>2026</span></p>
+      <nav aria-label="Footer">
+        <a href="/">Portfolio</a>
+        <a href="/resume/">Resume</a>
+        <a href="https://github.com/Badalemo/badalemo.github.io/tree/main/PrivacyPal" rel="noopener" target="_blank">Source code</a>
+      </nav>
+    </div>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/assets/js/site.js" defer></script>
+  <script src="/PrivacyPal/script.js" defer></script>
+  <script src="/PrivacyPal/tools.js" defer></script>
+</body>
 </html>
